@@ -15,7 +15,7 @@ public class ProductService {
         this.repo = repo;
     }
 
-    // ➕ Add Product
+
     public Product addProduct(Product product) {
         try {
             return repo.save(product);
@@ -24,17 +24,17 @@ public class ProductService {
         }
     }
 
-    // 📦 Get all products
+
     public List<Product> getAllProducts() {
         return repo.findAll();
     }
 
-    // 🔍 Get product by ID
+
     public Product getProductById(Long id) {
         return repo.findById(id).orElse(null);
     }
 
-    // ❌ Delete product
+
     public void deleteProduct(Long id) {
         repo.deleteById(id);
     }

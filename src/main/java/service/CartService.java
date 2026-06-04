@@ -19,7 +19,7 @@ public class CartService {
         this.productRepo = productRepo;
     }
 
-    // 🛒 Add product to cart
+
     public CartItem addToCart(Long productId, int quantity) {
 
         Product product = productRepo.findById(productId)
@@ -34,12 +34,12 @@ public class CartService {
         return cartRepo.save(item);
     }
 
-    // 📦 View cart
+
     public List<CartItem> getCartItems() {
         return cartRepo.findAll();
     }
 
-    // ❌ Remove item
+
     public void removeItem(Long id) {
         cartRepo.deleteById(id);
     }

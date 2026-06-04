@@ -16,20 +16,20 @@ public class CartController {
         this.service = service;
     }
 
-    // 🛒 Add to cart
+
     @PostMapping("/{productId}")
     public CartItem addToCart(@PathVariable Long productId,
                               @RequestParam int quantity) {
         return service.addToCart(productId, quantity);
     }
 
-    // 📦 View cart
+
     @GetMapping
     public List<CartItem> getCart() {
         return service.getCartItems();
     }
 
-    // ❌ Remove item
+
     @DeleteMapping("/{id}")
     public String remove(@PathVariable Long id) {
         service.removeItem(id);
