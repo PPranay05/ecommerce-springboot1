@@ -13,7 +13,7 @@ public class ProductService {
 
     private  List<Product> products;
 
-    // LOAD FROM SERIALIZED FILE
+
     public ProductService() {
 
         try {
@@ -29,7 +29,7 @@ public class ProductService {
         }
     }
 
-    // SAVE AFTER EVERY CHANGE
+
     private void persist() {
         ProductFileStorage.save(products);
     }
@@ -56,7 +56,7 @@ public class ProductService {
         persist();
     }
 
-    // FILTER + PAGINATION
+
     public List<Product> getByTypeWithPagination(String type, int page) {
 
         int pageSize = 10;

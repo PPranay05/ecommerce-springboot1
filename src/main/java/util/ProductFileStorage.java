@@ -9,7 +9,7 @@ public class ProductFileStorage {
 
     private static final String FILE_NAME = "products.dat";
 
-    // SAVE PRODUCTS TO FILE (SERIALIZATION)
+
     public static void save(List<Product> products) {
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new FileOutputStream(FILE_NAME))) {
@@ -21,7 +21,7 @@ public class ProductFileStorage {
         }
     }
 
-    // LOAD PRODUCTS FROM FILE (DESERIALIZATION)
+
     public static List<Product> load() {
         try (ObjectInputStream in = new ObjectInputStream(
                 new FileInputStream(FILE_NAME))) {
