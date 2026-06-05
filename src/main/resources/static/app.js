@@ -1,4 +1,4 @@
-async function loadProducts() {
+async function   loadProducts() {
 
     const response = await fetch('/products');
     const products = await response.json();

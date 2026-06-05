@@ -1,41 +1,78 @@
 package com.ecommerce.service;
 
 import com.ecommerce.entity.Product;
-import com.ecommerce.repository.ProductRepository;
+import com.ecommerce.util.ProductFileStorage;
 import org.springframework.stereotype.Service;
+import com.ecommerce.util.JsonLoader;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class ProductService {
 
-    private final ProductRepository repo;
+    private  List<Product> products;
 
-    public ProductService(ProductRepository repo) {
-        this.repo = repo;
-    }
+    // LOAD FROM SERIALIZED FILE
+    public ProductService() {
 
-
-    public Product addProduct(Product product) {
         try {
-            return repo.save(product);
+            this.products = ProductFileStorage.load();
+
         } catch (Exception e) {
-            throw new RuntimeException("Product already exists with same name");
+
+            List<Product> jsonProducts = JsonLoader.loadProducts();
+
+            this.products = new ArrayList<>(jsonProducts);
+
+            ProductFileStorage.save(this.products);
         }
     }
 
+    // SAVE AFTER EVERY CHANGE
+    private void persist() {
+        ProductFileStorage.save(products);
+    }
+
+    public Product addProduct(Product product) {
+        products.add(product);
+        persist();
+        return product;
+    }
 
     public List<Product> getAllProducts() {
-        return repo.findAll();
+        return products;
     }
-
 
     public Product getProductById(Long id) {
-        return repo.findById(id).orElse(null);
+        return products.stream()
+                .filter(p -> p.getId().equals(id))
+                .findFirst()
+                .orElse(null);
     }
 
-
     public void deleteProduct(Long id) {
-        repo.deleteById(id);
+        products.removeIf(p -> p.getId().equals(id));
+        persist();
+    }
+
+    // FILTER + PAGINATION
+    public List<Product> getByTypeWithPagination(String type, int page) {
+
+        int pageSize = 10;
+
+        List<Product> filtered = products.stream()
+                .filter(p -> p.getProductType().equalsIgnoreCase(type))
+                .sorted((a, b) -> Long.compare(a.getId(), b.getId()))
+                .toList();
+
+        int start = (page - 1) * pageSize;
+        int end = Math.min(start + pageSize, filtered.size());
+
+        if (start >= filtered.size()) {
+            return List.of();
+        }
+
+        return filtered.subList(start, end);
     }
 }
