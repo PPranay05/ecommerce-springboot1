@@ -1,23 +1,18 @@
 package com.ecommerce.entity;
 
-import jakarta.persistence.*;
 import lombok.*;
+import java.io.Serializable;
 
-@Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class CartItem {
+public class CartItem implements Serializable {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private static final long serialVersionUID = 1L;
+
     private Long id;
-
     private Long productId;
-
     private String productName;
-
     private double price;
-
     private int quantity;
 }

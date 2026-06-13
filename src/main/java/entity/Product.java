@@ -1,73 +1,49 @@
 package com.ecommerce.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.*;
 import java.io.Serializable;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 
-@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)   // ← ADD THIS LINE
+@Schema(description = "Product entity stored in the e-commerce system")
 public class Product implements Serializable {
-    @Id
+
+    private static final long serialVersionUID = 1L;
+
+    @Schema(description = "Auto-generated product ID", example = "1")
     private Long id;
+
+    @Schema(description = "Unique product name", example = "Laptop Pro 15")
     private String name;
+
+    @Schema(description = "Price in rupees", example = "49999.99")
     private double price;
-    private int quantity;
-    private String customerId;
+
+    @Schema(description = "Category or type of the product", example = "Electronics")
     private String productType;
+
+    @Schema(description = "Unique item identifier (SKU)", example = "SKU-2024-LP15")
     private String uniqueItemId;
 
-    public Long getId() {
-        return id;
-    }
+    @Schema(description = "Brand of the product", example = "Samsung")
+    private String brand;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @Schema(description = "Detailed product description", example = "15 inch laptop with 16GB RAM")
+    private String description;
 
-    public String getName() {
-        return name;
-    }
+    @Schema(description = "URL of product image", example = "https://example.com/image.jpg")
+    private String imageUrl;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    @Schema(description = "Discount percentage", example = "10.0")
+    private double discount;
 
-    public double getPrice() {
-        return price;
-    }
+    @Schema(description = "Product rating out of 5", example = "4.5")
+    private double rating;
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    public String getCustomerId() {
-        return customerId;
-    }
-
-    public void setCustomerId(String customerId) {
-        this.customerId = customerId;
-    }
-
-    public String getProductType() {
-        return productType;
-    }
-
-    public void setProductType(String productType) {
-        this.productType = productType;
-    }
-
-    public String getUniqueItemId() {
-        return uniqueItemId;
-    }
-
-    public void setUniqueItemId(String uniqueItemId) {
-        this.uniqueItemId = uniqueItemId;
-    }
+    @Schema(description = "ID of the customer who listed this product", example = "CUST001")
+    private String customerId;
 }
